@@ -14,11 +14,21 @@ None. The branch is the upstream base unchanged.
 
 ## Build and package
 
-Build command: Not recorded.
+Build command, run from the repository root:
 
-Last verified build: Not recorded.
+```bash
+dotnet restore Tilted/Tilted.csproj --locked-mode "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
+dotnet build Tilted/Tilted.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
+```
 
-Deployed copy (manifest file dated 2026-07-31):
+Last verified build: 2026-11-27, commit `960d3918e`:
+
+- `DalamudApiLevel`: 13.
+- `AssemblyVersion`: 4.3.0.1.
+- Package: `Tilted/bin/Release/Tilted/latest.zip`.
+- `latest.zip` SHA-256: `c10ccabb760502763c1a48fa192e2c29e3893e8394b2ed17f6d2c9324f5400f4`.
+
+Earlier deployed copy (manifest file dated 2026-07-31; not redeployed on 2026-11-27):
 
 - `DalamudApiLevel`: 13.
 - `AssemblyVersion`: 4.3.0.1.
