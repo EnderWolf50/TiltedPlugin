@@ -14,6 +14,7 @@ namespace Tilted
     public string Name => "Tilted";
 
     private const string commandName = "/tilted";
+    private readonly CommandInfo commandInfo;
 
     public IDalamudPluginInterface PluginInterface { get; init; }
     public ICommandManager CommandManager { get; init; }
@@ -29,6 +30,7 @@ namespace Tilted
       pluginInterface.Create<Service>();
 
       PluginInterface = pluginInterface;
+      Loc.Init(pluginInterface);
       CommandManager = commandManager;
 
       WindowSystem = new("TiltedPlugin");
@@ -45,10 +47,10 @@ namespace Tilted
 
       WindowSystem.AddWindow(Window);
 
-      CommandManager.AddHandler(commandName, new CommandInfo(OnCommand)
-      {
-        HelpMessage = "opens the configuration window"
-      });
+      commandInfo = new CommandInfo(OnCommand);
+      UpdateCommandHelp(PluginInterface.UiLanguage);
+      CommandManager.AddHandler(commandName, commandInfo);
+      PluginInterface.LanguageChanged += UpdateCommandHelp;
 
       Service.Framework.Update += CameraTilter.OnUpdate;
       PluginInterface.UiBuilder.Draw += DrawUI;
@@ -63,9 +65,11 @@ namespace Tilted
       PluginInterface.UiBuilder.OpenConfigUi -= DrawConfigUI;
       PluginInterface.UiBuilder.OpenMainUi -= DrawConfigUI;
 
+      PluginInterface.LanguageChanged -= UpdateCommandHelp;
       CommandManager.RemoveHandler(commandName);
 
       WindowSystem.RemoveAllWindows();
+      Loc.Dispose();
     }
 
     private ConfigurationMKII LoadConfiguration()
@@ -108,6 +112,11 @@ namespace Tilted
       Configuration.Save();
 
       Window.IsOpen = Configuration.IsVisible;
+    }
+
+    private void UpdateCommandHelp(string language)
+    {
+      commandInfo.HelpMessage = Loc.T("opens the configuration window");
     }
 
     private void OnCommand(string command, string args)

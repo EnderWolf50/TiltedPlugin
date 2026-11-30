@@ -11,7 +11,7 @@ namespace Tilted
 
     public TiltedUI(ConfigurationMKII configuration)
       : base(
-        "Tilted##ConfigWindow",
+        Loc.T("Tilted##ConfigWindow"),
         ImGuiWindowFlags.AlwaysAutoResize
         | ImGuiWindowFlags.NoResize
         | ImGuiWindowFlags.NoCollapse
@@ -42,13 +42,13 @@ namespace Tilted
     {
       // can't ref a property, so use a local copy
       var enabled = configuration.MasterEnable;
-      if (ImGui.Checkbox("Master Enable", ref enabled))
+      if (ImGui.Checkbox(Loc.T("Master Enable"), ref enabled))
       {
         configuration.MasterEnable = enabled;
         configuration.Save();
       }
       var enabledInGpose = configuration.EnableInGpose;
-      if (ImGui.Checkbox("Enable in Gpose", ref enabledInGpose))
+      if (ImGui.Checkbox(Loc.T("Enable in Gpose"), ref enabledInGpose))
       {
         configuration.EnableInGpose = enabledInGpose;
         configuration.Save();
@@ -67,16 +67,16 @@ namespace Tilted
 
     private void DrawTriggersSection()
     {
-      if (ImGui.CollapsingHeader("Triggers"))
+      if (ImGui.CollapsingHeader(Loc.T("Triggers")))
       {
         ImGui.Indent();
 
-        if (ImGui.CollapsingHeader("Duties"))
+        if (ImGui.CollapsingHeader(Loc.T("Duties")))
         {
           ImGui.Indent();
           DrawCheckbox(
-            "Enables when entering a Duty such as Dungeons and Trials.\nDisables after leaving the Duty.",
-            "Trigger##EnabledInDuties",
+            Loc.T("Enables when entering a Duty such as Dungeons and Trials.\nDisables after leaving the Duty."),
+            Loc.T("Trigger##EnabledInDuties"),
             () => configuration.EnableInDuty,
             (value) =>
             {
@@ -87,12 +87,12 @@ namespace Tilted
           ImGui.Unindent();
         }
 
-        if (ImGui.CollapsingHeader("Combat"))
+        if (ImGui.CollapsingHeader(Loc.T("Combat")))
         {
           ImGui.Indent();
           DrawCheckbox(
-            "Enables when entering combat.\nWaits \"Timeout\" seconds after leaving combat before disabling.\nClick \"Set\" to copy Auto-sheathe timer.",
-            "Trigger##EnabledInCombat",
+            Loc.T("Enables when entering combat.\nWaits \"Timeout\" seconds after leaving combat before disabling.\nClick \"Set\" to copy Auto-sheathe timer."),
+            Loc.T("Trigger##EnabledInCombat"),
             () => configuration.EnableInCombat,
             (value) =>
             {
@@ -102,12 +102,12 @@ namespace Tilted
           );
 
           var combatTimeout = configuration.CombatTimeoutSeconds;
-          if (ImGui.Button("Set##SetCombatTimeout"))
+          if (ImGui.Button(Loc.T("Set##SetCombatTimeout")))
           {
             combatTimeout = TiltedHelper.GetWeaponAutoPutAwayTime();
           }
           ImGui.SameLine();
-          if (ImGui.InputFloat("Timeout##CombatTmeout", ref combatTimeout, 0.1f, 1.0f))
+          if (ImGui.InputFloat(Loc.T("Timeout##CombatTmeout"), ref combatTimeout, 0.1f, 1.0f))
           {
             combatTimeout = Math.Clamp(combatTimeout, 0f, 10f);
             configuration.CombatTimeoutSeconds = combatTimeout;
@@ -116,12 +116,12 @@ namespace Tilted
           ImGui.Unindent();
         }
 
-        if (ImGui.CollapsingHeader("Weapon Sheathed"))
+        if (ImGui.CollapsingHeader(Loc.T("Weapon Sheathed")))
         {
           ImGui.Indent();
           DrawCheckbox(
-            "Enables when un-sheathing weapons.\nDisables when sheathing weapons.",
-            "Trigger##EnabledUnsheathed",
+            Loc.T("Enables when un-sheathing weapons.\nDisables when sheathing weapons."),
+            Loc.T("Trigger##EnabledUnsheathed"),
             () => configuration.EnableUnsheathed,
             (value) =>
             {
@@ -132,12 +132,12 @@ namespace Tilted
           ImGui.Unindent();
         }
 
-        if (ImGui.CollapsingHeader("Mounted"))
+        if (ImGui.CollapsingHeader(Loc.T("Mounted")))
         {
           ImGui.Indent();
           DrawCheckbox(
-            "Enables when riding a Mount.\nDisables when dismounting.",
-            "Trigger##EnabledWhileMounted",
+            Loc.T("Enables when riding a Mount.\nDisables when dismounting."),
+            Loc.T("Trigger##EnabledWhileMounted"),
             () => configuration.EnableMounted,
             (value) =>
             {
@@ -148,12 +148,12 @@ namespace Tilted
           ImGui.Unindent();
         }
 
-        if (ImGui.CollapsingHeader("Flying"))
+        if (ImGui.CollapsingHeader(Loc.T("Flying")))
         {
           ImGui.Indent();
           DrawCheckbox(
-            "Enables when flying on a Mount.\nDisables when landed.",
-            "Trigger##EnabledWhileFlying",
+            Loc.T("Enables when flying on a Mount.\nDisables when landed."),
+            Loc.T("Trigger##EnabledWhileFlying"),
             () => configuration.EnableFlying,
             (value) =>
             {
@@ -164,12 +164,12 @@ namespace Tilted
           ImGui.Unindent();
         }
 
-        if (ImGui.CollapsingHeader("Zoomed"))
+        if (ImGui.CollapsingHeader(Loc.T("Zoomed")))
         {
           ImGui.Indent();
           DrawCheckbox(
-            "Enables when zooming in past certain amount.\nDisables when zooming out.",
-            "Trigger##EnabledZoomed",
+            Loc.T("Enables when zooming in past certain amount.\nDisables when zooming out."),
+            Loc.T("Trigger##EnabledZoomed"),
             () => configuration.EnableZoomed,
             (value) =>
             {
@@ -179,12 +179,12 @@ namespace Tilted
           );
 
           var triggerDistance = configuration.ZoomedTriggerDistance;
-          if (ImGui.Button("Set##TriggerDistance"))
+          if (ImGui.Button(Loc.T("Set##TriggerDistance")))
           {
             triggerDistance = TiltedHelper.GetActiveCameraDistance();
           }
           ImGui.SameLine();
-          if (ImGui.InputFloat("Enabled##TriggerDistance", ref triggerDistance, 0.1f, 1.0f))
+          if (ImGui.InputFloat(Loc.T("Enabled##TriggerDistance"), ref triggerDistance, 0.1f, 1.0f))
           {
             triggerDistance = Math.Clamp(triggerDistance, 1.5f, 20f);
           }
@@ -204,7 +204,7 @@ namespace Tilted
 
     private void DrawTweaksSection()
     {
-      if (ImGui.CollapsingHeader("Tweaks"))
+      if (ImGui.CollapsingHeader(Loc.T("Tweaks")))
       {
         ImGui.Indent();
 
@@ -217,26 +217,26 @@ namespace Tilted
 
     private void DrawTiltAngleSection()
     {
-      if (ImGui.CollapsingHeader("Tilt Angle"))
+      if (ImGui.CollapsingHeader(Loc.T("Tilt Angle")))
       {
         ImGui.Indent();
 
-        ImGui.TextWrapped("These values alter the Character Configuration value:\n  \"3rd Person Camera Angle\".\nClick \"Set\" to copy the current camera tilt angle");
+        ImGui.TextWrapped(Loc.T("These values alter the Character Configuration value:\n  \"3rd Person Camera Angle\".\nClick \"Set\" to copy the current camera tilt angle"));
 
         var tiltEnabled = configuration.EnableTweakingCameraTilt;
-        if (ImGui.Checkbox("Enabled##TweakCameraTilt", ref tiltEnabled))
+        if (ImGui.Checkbox(Loc.T("Enabled##TweakCameraTilt"), ref tiltEnabled))
         {
           configuration.EnableTweakingCameraTilt = tiltEnabled;
           configuration.Save();
         }
 
         int inTilt = (int)configuration.CameraTiltWhenEnabled;
-        if (ImGui.Button("Set##InTilt"))
+        if (ImGui.Button(Loc.T("Set##InTilt")))
         {
           inTilt = (int)TiltedHelper.GetTiltOffset();
         }
         ImGui.SameLine();
-        if (ImGui.InputInt("Enabled##EnabledTilt", ref inTilt))
+        if (ImGui.InputInt(Loc.T("Enabled##EnabledTilt"), ref inTilt))
         {
           inTilt = Math.Clamp(inTilt, 0, 100);
         }
@@ -248,12 +248,12 @@ namespace Tilted
         }
 
         int outTilt = (int)configuration.CameraTiltWhenDisabled;
-        if (ImGui.Button("Set##OutTilt"))
+        if (ImGui.Button(Loc.T("Set##OutTilt")))
         {
           outTilt = (int)TiltedHelper.GetTiltOffset();
         }
         ImGui.SameLine();
-        if (ImGui.InputInt("Disabled##DisabledTilt", ref outTilt))
+        if (ImGui.InputInt(Loc.T("Disabled##DisabledTilt"), ref outTilt))
         {
           outTilt = Math.Clamp(outTilt, 0, 100);
         }
@@ -265,28 +265,28 @@ namespace Tilted
         }
 
         var smoothing = configuration.EnableCameraTiltSmoothing;
-        if (ImGui.Checkbox("Smoothing##SmoothingTilt", ref smoothing))
+        if (ImGui.Checkbox(Loc.T("Smoothing##SmoothingTilt"), ref smoothing))
         {
           configuration.EnableCameraTiltSmoothing = smoothing;
           configuration.Save();
         }
 
         var mapping = configuration.EnableDistanceToTiltMapping;
-        if (ImGui.Checkbox("Interpolate by Distance##MappingTilt", ref mapping))
+        if (ImGui.Checkbox(Loc.T("Interpolate by Distance##MappingTilt"), ref mapping))
         {
           configuration.EnableDistanceToTiltMapping = mapping;
           configuration.Save();
         }
 
         float maximumDistance = configuration.MaximumCameraDistance;
-        if (ImGui.Button("Set##MaximumDistance"))
+        if (ImGui.Button(Loc.T("Set##MaximumDistance")))
         {
           maximumDistance = TiltedHelper.GetActiveCameraDistance();
           configuration.MaximumCameraDistance = maximumDistance;
           configuration.Save();
         }
         ImGui.SameLine();
-        if (ImGui.InputFloat("Maximum##MaximumDistance", ref maximumDistance))
+        if (ImGui.InputFloat(Loc.T("Maximum##MaximumDistance"), ref maximumDistance))
         {
           maximumDistance = Math.Clamp(maximumDistance, 1.5f, 20.0f);
           configuration.MaximumCameraDistance = maximumDistance;
@@ -294,14 +294,14 @@ namespace Tilted
         }
 
         float minimumDistance = configuration.MinimumCameraDistance;
-        if (ImGui.Button("Set##MinimumDistance"))
+        if (ImGui.Button(Loc.T("Set##MinimumDistance")))
         {
           minimumDistance = TiltedHelper.GetActiveCameraDistance();
           configuration.MinimumCameraDistance = minimumDistance;
           configuration.Save();
         }
         ImGui.SameLine();
-        if (ImGui.InputFloat("Minimum##MinimumDistance", ref minimumDistance))
+        if (ImGui.InputFloat(Loc.T("Minimum##MinimumDistance"), ref minimumDistance))
         {
           minimumDistance = Math.Clamp(minimumDistance, 1.5f, 20.0f);
           configuration.MinimumCameraDistance = minimumDistance;
@@ -309,8 +309,8 @@ namespace Tilted
         }
 
         ImGui.Indent();
-        ImGui.TextWrapped("When this setting is enabled the Camera Tilt will be set to a value in-between the \"Enabled\" and \"Disabled\" values based on the camera's distance from your character."
-          + "\nTriggers and Smoothing will have no effect while this setting is enabled."
+        ImGui.TextWrapped(Loc.T("When this setting is enabled the Camera Tilt will be set to a value in-between the \"Enabled\" and \"Disabled\" values based on the camera's distance from your character.")
+          + Loc.T("\nTriggers and Smoothing will have no effect while this setting is enabled.")
           );
         ImGui.Unindent();
 
@@ -320,30 +320,30 @@ namespace Tilted
 
     private void DrawCameraDistanceSection()
     {
-      if (ImGui.CollapsingHeader("Camera Distance"))
+      if (ImGui.CollapsingHeader(Loc.T("Camera Distance")))
       {
         ImGui.Indent();
 
-        ImGui.TextWrapped("Tweaks the camera distance (Zoom)."
-          + "\nOnly happens when transitioning between states"
-          + "\nSmoothing is always applied."
-          + "\nClick \"Set\" to copy the current camera distance."
-          + "\n(Disabled when using Zoomed trigger.");
+        ImGui.TextWrapped(Loc.T("Tweaks the camera distance (Zoom).")
+          + Loc.T("\nOnly happens when transitioning between states")
+          + Loc.T("\nSmoothing is always applied.")
+          + Loc.T("\nClick \"Set\" to copy the current camera distance.")
+          + Loc.T("\n(Disabled when using Zoomed trigger."));
 
         var distanceEnabled = configuration.EnableCameraDistanceTweaking;
-        if (ImGui.Checkbox("Enabled##TweakCameraDistance", ref distanceEnabled))
+        if (ImGui.Checkbox(Loc.T("Enabled##TweakCameraDistance"), ref distanceEnabled))
         {
           configuration.EnableCameraDistanceTweaking = distanceEnabled;
           configuration.Save();
         }
 
         var inDistance = configuration.CameraDistanceWhenEnabled;
-        if (ImGui.Button("Set##InDistance"))
+        if (ImGui.Button(Loc.T("Set##InDistance")))
         {
           inDistance = TiltedHelper.GetActiveCameraDistance();
         }
         ImGui.SameLine();
-        if (ImGui.InputFloat("Enabled##EnabledDistance", ref inDistance, 0.1f, 1.0f))
+        if (ImGui.InputFloat(Loc.T("Enabled##EnabledDistance"), ref inDistance, 0.1f, 1.0f))
         {
           inDistance = Math.Clamp(inDistance, 1.5f, 20f);
         }
@@ -355,12 +355,12 @@ namespace Tilted
         }
 
         var outDistance = configuration.CameraDistanceWhenDisabled;
-        if (ImGui.Button("Set##OutDistance"))
+        if (ImGui.Button(Loc.T("Set##OutDistance")))
         {
           outDistance = TiltedHelper.GetActiveCameraDistance();
         }
         ImGui.SameLine();
-        if (ImGui.InputFloat("Disabled##DisabledDistance", ref outDistance, 0.1f, 1.0f))
+        if (ImGui.InputFloat(Loc.T("Disabled##DisabledDistance"), ref outDistance, 0.1f, 1.0f))
         {
           outDistance = Math.Clamp(outDistance, 1.5f, 20f);
         }
@@ -376,13 +376,13 @@ namespace Tilted
 
     public void DrawDebugSection()
     {
-      if (ImGui.CollapsingHeader("Debug Options"))
+      if (ImGui.CollapsingHeader(Loc.T("Debug Options")))
       {
         ImGui.Indent();
 
-        ImGui.TextWrapped("Debug Options\nUse these to test your settings.");
+        ImGui.TextWrapped(Loc.T("Debug Options\nUse these to test your settings."));
         var forceEnabled = configuration.DebugForceEnabled;
-        if (ImGui.Checkbox("Force Enabled", ref forceEnabled))
+        if (ImGui.Checkbox(Loc.T("Force Enabled"), ref forceEnabled))
         {
           configuration.DebugForceEnabled = forceEnabled;
           configuration.Save();

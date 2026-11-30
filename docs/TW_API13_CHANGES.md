@@ -10,7 +10,7 @@
 
 ## Changes
 
-None. The branch is the upstream base unchanged.
+- Added a Traditional Chinese (Taiwan) interface for the settings, debug options and command help in `Tilted/TiltedUI.cs` and `Tilted/TiltedPlugin.cs`. `Tilted/Loc.cs` loads the 39-entry `Tilted/Localization/zh-TW.json` catalog embedded by `Tilted/Tilted.csproj` when Dalamud language is `tw` and uses English otherwise. The audit is in `docs/zh-TW-inventory.tsv`. The punchline and description are translated directly in `Tilted/Tilted.json`.
 
 ## Build and package
 
@@ -37,7 +37,10 @@ Earlier deployed copy (manifest file dated 2026-07-31; not redeployed on 2026-11
 
 Confirmed in game: Not recorded.
 
-Pending: plugin load in the Taiwan client.
+Pending in the Taiwan client:
+
+- Load the plugin.
+- Set the Dalamud language to `tw`, open `/tilted` and check the settings, debug options and command help in Traditional Chinese. Switch Dalamud to English and check that those strings display in English.
 
 ## Rebase policy
 

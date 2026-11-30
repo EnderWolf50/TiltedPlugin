@@ -1,8 +1,8 @@
 {
   "Author": "Meoiswa",
   "Name": "Tilted",
-  "Punchline": "Tilt the camera, not yourself.",
-  "Description": "Automatically adjusts the Third Person Camera Angle/Distance given certain conditions.",
+  "Punchline": "傾斜鏡頭，別歪著身子。",
+  "Description": "在特定條件下自動調整第三人稱視角俯視角度／鏡頭距離。",
   "InternalName": "Tilted",
   "ApplicableVersion": "any",
   "Tags": [
