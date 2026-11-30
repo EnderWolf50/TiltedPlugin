@@ -2,11 +2,11 @@
 
 ## Lineage
 
-- Upstream: <https://github.com/meoiswa/TiltedPlugin> (remote `origin`, default branch `main`).
+- Upstream: <https://github.com/meoiswa/TiltedPlugin> (remote `upstream`, default branch `main`). The fork is remote `origin`.
 - Base: `4f7e93edfd468f60da46d7a11190f521c56c8502` ("fix: Improve Conditions logic", committed 2025-08-17). No tag. At this commit `Tilted/Tilted.csproj` uses `Microsoft.NET.Sdk` with `DalamudPackager` 13.0.0 and `Version` 4.3.0.1, and Dalamud assemblies referenced through `DalamudLibPath`.
 - Evidence: the next upstream commit moving `Dalamud.NET.Sdk` is `0b2ff642f16e92dd47e8a85cb532ee4ee65ee89c` ("feat: Upgrade to API14, migrate to Dalamud.NET.Sdk", 2025-12-19), whose first parent is the base. It replaces `Microsoft.NET.Sdk` and `DalamudPackager` 13.0.0 with `Dalamud.NET.Sdk/14.0.1`.
 - Other remotes compared: none.
-- Local commits on `api13`: none.
+- Local commits on `api13`: this record and `AGENTS.md` only (`960d391`, `67c4a15`).
 
 ## Changes
 
