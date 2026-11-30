@@ -29,24 +29,24 @@ f5d6fcd307	Tilted/TiltedPlugin.cs	119	translate	P0	opens the configuration windo
 891b85c1e6	Tilted/TiltedUI.cs	70	translate	P1	Triggers		觸發條件	
 e1f7fb41ed	Tilted/TiltedUI.cs	74	translate	P1	Duties	!Duties=特殊技能#Addon:15793:0;Duty=副本任務#AchievementCategory:49:0	副本任務	
 e7c5c3be74	Tilted/TiltedUI.cs	78	translate	P1	Enables when entering a Duty such as Dungeons and Trials.\nDisables after leaving the Duty.	!Duty=任務#Addon:2225:0;!Duty=副本任務專用#Addon:3770:0;!Duty=項目#Addon:15903:0;!Duty=任務輔助#MainCommand:43:5;!Duty=任務情報#MainCommandCategory:2:1;Duty=副本任務#AchievementCategory:49:0;!Dungeons=迷宮探險#Addon:8335:0;Dungeons=迷宮挑戰#ContentType:2:0;Trials=討伐殲滅戰#ContentType:4:0	進入迷宮挑戰、討伐殲滅戰等副本任務時啟用。\n離開副本任務後停用。	
-03d0df6790	Tilted/TiltedUI.cs	79	translate	P1	Trigger		觸發	
+ff885f994d	Tilted/TiltedUI.cs	79	translate	P1	Trigger		觸發	
 ba651a6749	Tilted/TiltedUI.cs	90	translate	P1	Combat	Combat=戰鬥#Addon:663:0	戰鬥	
 2695185c70	Tilted/TiltedUI.cs	94	translate	P1	"Enables when entering combat.\nWaits ""Timeout"" seconds after leaving combat before disabling.\nClick ""Set"" to copy Auto-sheathe timer."	Combat=戰鬥#Addon:663:0;Auto-sheathe Delay=自動收回武器的時間#Addon:7605:0	進入戰鬥時啟用。\n離開戰鬥後等待「延遲」所設的秒數再停用。\n按一下「設定」以複製自動收回武器的時間。	
-3ac3a17e80	Tilted/TiltedUI.cs	95	translate	P1	Trigger		觸發	
+7aaba600e7	Tilted/TiltedUI.cs	95	translate	P1	Trigger		觸發	
 2da99b80b1	Tilted/TiltedUI.cs	105	translate	P1	Set		設定	
 8f7a24fd11	Tilted/TiltedUI.cs	110	translate	P1	Timeout		延遲	
 fdb8843055	Tilted/TiltedUI.cs	119	translate	P1	Weapon Sheathed	While weapon is sheathed.=收回武器時#Addon:7582:0	收回武器時	
 a4774124a8	Tilted/TiltedUI.cs	123	translate	P1	Enables when un-sheathing weapons.\nDisables when sheathing weapons.	While weapon is drawn.=拔出武器時#Addon:7583:0;While weapon is sheathed.=收回武器時#Addon:7582:0	拔出武器時啟用。\n收回武器時停用。	
-e5ef60eef8	Tilted/TiltedUI.cs	124	translate	P1	Trigger		觸發	
+a5b098c892	Tilted/TiltedUI.cs	124	translate	P1	Trigger		觸發	
 df02720492	Tilted/TiltedUI.cs	135	translate	P1	Mounted	Mounted=騎乘中#Addon:4976:0;!Mounted=騎乘狀態#Addon:179:0;!Mounted=搭乘中#Addon:11328:0	騎乘中	
 81bdf92c6e	Tilted/TiltedUI.cs	139	translate	P1	Enables when riding a Mount.\nDisables when dismounting.	!Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;!Mount=搭乘機動兵器#Addon:11382:0	騎乘坐騎時啟用。\n下坐騎時停用。	
-b2a957cf5c	Tilted/TiltedUI.cs	140	translate	P1	Trigger		觸發	
+f2f7dfe910	Tilted/TiltedUI.cs	140	translate	P1	Trigger		觸發	
 8201b5276e	Tilted/TiltedUI.cs	151	translate	P1	Flying		飛行中	
 440334bd1c	Tilted/TiltedUI.cs	155	translate	P1	Enables when flying on a Mount.\nDisables when landed.	!Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;!Mount=搭乘機動兵器#Addon:11382:0	騎乘坐騎飛行時啟用。\n著地時停用。	
-b84fb90e06	Tilted/TiltedUI.cs	156	translate	P1	Trigger		觸發	
+862e372b83	Tilted/TiltedUI.cs	156	translate	P1	Trigger		觸發	
 1ab194c7b0	Tilted/TiltedUI.cs	167	translate	P1	Zoomed		拉近鏡頭	
 cb072d192a	Tilted/TiltedUI.cs	171	translate	P1	Enables when zooming in past certain amount.\nDisables when zooming out.	Camera=鏡頭#Addon:6078:0	鏡頭拉近超過一定程度時啟用。\n拉遠鏡頭時停用。	
-127a25ddbd	Tilted/TiltedUI.cs	172	translate	P1	Trigger		觸發	
+d6d44e52d8	Tilted/TiltedUI.cs	172	translate	P1	Trigger		觸發	
 46378b7b35	Tilted/TiltedUI.cs	182	translate	P1	Set		設定	
 4d66e35ee3	Tilted/TiltedUI.cs	187	translate	P1	Enabled		啟用	
 ff46d5324a	Tilted/TiltedUI.cs	207	translate	P1	Tweaks		調整項目	
