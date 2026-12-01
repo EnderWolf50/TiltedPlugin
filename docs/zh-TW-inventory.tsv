@@ -76,6 +76,6 @@ f906a3e928	Tilted/TiltedUI.cs	330	translate	P1	"\nClick ""Set"" to copy the curr
 10e3d653c9	Tilted/TiltedUI.cs	346	translate	P1	Enabled		啟用	
 44cccc9960	Tilted/TiltedUI.cs	358	translate	P1	Set		設定	
 5a5c610563	Tilted/TiltedUI.cs	363	translate	P1	Disabled		停用	
-bf72505c30	Tilted/TiltedUI.cs	379	translate	P2	Debug Options		除錯選項	
-2a2718a8d3	Tilted/TiltedUI.cs	383	translate	P2	Debug Options\nUse these to test your settings.		除錯選項\n可用來測試設定。	
-a8deafae90	Tilted/TiltedUI.cs	385	translate	P2	Force Enabled		強制啟用	
+bf72505c30	Tilted/TiltedUI.cs	379	translate	P1	Debug Options		除錯選項	
+2a2718a8d3	Tilted/TiltedUI.cs	383	translate	P1	Debug Options\nUse these to test your settings.		除錯選項\n可用來測試設定。	
+a8deafae90	Tilted/TiltedUI.cs	385	translate	P1	Force Enabled		強制啟用	
